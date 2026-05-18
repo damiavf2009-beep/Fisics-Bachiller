@@ -1,14 +1,14 @@
 import math
 
-massa=5
+massa=8
 angle=0
-quo_fregament=0.15
+quo_fregament=0.25
 
 # posibles calculs adicionals (None=x):
-distancia=13
+distancia=12
 temps=None
 
-força_externa = 58
+força_externa = 46.68
 velocitat_inicial = 0
 
 parametres_frenada=False
@@ -61,8 +61,9 @@ acceleracio = round((Ffinal / massa),2)
 print(f'Acceleracio mitjana = {acceleracio} m/s2')
 
 # velocitat final
-velocitat_final = round((velocitat_inicial + acceleracio * temps),2)
-print(f'Velocitat final = {velocitat_final} m/s')
+if temps!= None:
+    velocitat_final = round((velocitat_inicial + (acceleracio * temps)),2)
+    print(f'Velocitat final = {velocitat_final} m/s')
 
 # calculs adicionals
 def calcul_extra(acceleracio, temps, distancia):
@@ -87,7 +88,7 @@ if temps is None:
 
 if parametres_frenada:
     a_frenada = round((-quo_fregament * g),2)
-    temps_aturada = round((velocitat_final / (quo_fregament * g)),2)
+    temps_aturada = round((velocitat_final / (quo_fregament*g)),2)
     print(f'Acceleració de frenada = {a_frenada} m/s2')
     print(f'Temps fins aturar-se = {temps_aturada} s')
     distancia_frenada = round((velocitat_final * temps_aturada+ 0.5 * a_frenada * (temps_aturada ** 2)),2)
